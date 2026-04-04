@@ -27,8 +27,8 @@
     - [CLI Workflow](development/cli-workflow.md)
     - [Middleware](development/middleware.md)
     - [Controllers](development/controllers.md)
-    - Models
-    - Libraries in Application Layer
+    - [Models](development/models.md)
+    - [Libraries in Application Layer](development/app-libs.md)
     - Workers
     - Error Handling
     - Logging
@@ -37,8 +37,7 @@
     - Caching Strategy
     - Validation Strategy
     - Authentication and Authorization
-    - API Versioning
-
+    
 - Kernel Libraries
     - Auth
         - [JSON Web Token (JWT)](kernel/libraries/auth/jwt.md)
@@ -48,9 +47,7 @@
     - Database
         - [MySQL](kernel/libraries/db/mysqli.md)
         - [MySQL Utility](kernel/libraries/db/mysqliutility.md)
-        - [PostgreSQL](kernel/libraries/db/postgresql.md)
-        - Query Builder
-        - Migrations
+        - [PostgreSQL](kernel/libraries/db/postgresql.md)        
     - Validation
         - [Data Validator (Valid)](kernel/libraries/valid.md)
         - [Data Structures Validator](kernel/libraries/validator.md)
