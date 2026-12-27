@@ -61,7 +61,7 @@ Load Balancer
 Create `Dockerfile` in project root:
 
 ```dockerfile
-FROM php:8.2-fpm-alpine
+FROM php:8.5.14-fpm-alpine
 
 # Install system dependencies
 RUN apk add --no-cache \

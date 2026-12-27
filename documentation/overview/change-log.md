@@ -6,6 +6,68 @@ Each release of **Duktig PHP Framework** contains detailed explanation about cha
 
 Changes in this file will be described new to old, for instance, you will see on top of this list every latest changes. 
 
+### Version 1.2.2
+
+**Fixed request header lookup in the `Request` library**
+
+Header names are now matched in any letter case. For example, `$request->headers('X-Real-IP')` returns the value of a header sent as `X-Real-Ip`.
+
+**Security fix: command injection in `Lib\HTTP\Client::sendRequestAsync()`**
+
+The method builds a shell command for the `curl` binary. Its values were not escaped, so a URL, method, header, data or file path containing a quote could run commands on the server. All these values are now escaped with `escapeshellarg()`.
+
+Data is now sent with `--data-raw`, so data starting with `@` is sent as text instead of making curl read a local file.
+
+**Fixed file uploads in `Lib\HTTP\Client::sendRequestAsync()`**
+
+Requests with files failed, because `curl` does not accept a data option together with files. With files, the request is now sent as `multipart/form-data`:
+
+- `$data` must be an array or a URL encoded string. Its values are sent as form fields. JSON data with files throws an `InvalidArgumentException`.
+- A `Content-Type` given in `$headers` is ignored, so that `curl` can set it.
+
+**Fixed PHP deprecations**
+
+PHP deprecation warnings are turned into exceptions by the error handler, so the following were fixed:
+
+- `Lib\HTTP\Client`: removed the call to `curl_close()`, deprecated in PHP 8.5.
+- `Lib\DataGenerator`: replaced `lcg_value()`, deprecated in PHP 8.4, with `Random\Randomizer::getFloat()`. This requires PHP 8.3 or newer.
+- `System\HTTP\Request`: the optional parameters of `paths()` and `files()` are now explicitly nullable.
+
+**Minimum PHP version is now 8.3.38**
+
+`composer.json` requires `php >=8.3.38`. PHP 7.4 is no longer supported.
+
+**Why:** on December 17, 2026, PHP published security releases that fix 15 vulnerabilities with CVE identifiers. The fixed versions are:
+
+| PHP branch | Fixed version |
+|------------|---------------|
+| 8.2        | 8.2.37        |
+| 8.3        | 8.3.38        |
+| 8.4        | 8.4.29        |
+| 8.5        | 8.5.14        |
+| 8.6        | 8.6.1         |
+
+Fixes that matter most for this framework:
+
+- **MySQL (mysqlnd):** string escaping bypass with the `gb18030` charset, which can lead to SQL injection (CVE-2026-151070).
+- **MySQL (mysqlnd):** memory over-reads in server packets (CVE-2026-151083).
+- **PHP-FPM:** cross-site scripting in the sample status page (CVE-2026-150387).
+- **Shell escaping:** bypass with legacy charsets, which can lead to command injection (CVE-2026-128988).
+- **OPcache / JIT:** crashes and memory corruption (CVE-2026-150690, CVE-2026-150691).
+
+The full list is in the [PHP 8 ChangeLog](https://www.php.net/ChangeLog-8.php).
+
+**What you need to do:** install the fixed version of your PHP branch or newer, and restart PHP. Changing `composer.json` does not update PHP itself. Note that `>=8.3.38` does not reject unpatched versions of later branches, such as 8.5.13, so check your version with `php -v`. 
+
+**Docker images updated**
+
+- `php-fpm`: from `php:7.4-fpm` to `php:8.5.14-fpm`.
+- `php-cli-cron`: from `ubuntu:latest` to `php:8.5.14-cli`, with the same PHP extensions as `php-fpm`.
+
+Rebuild the images to apply this: `docker compose build --pull`.
+
+The documentation now states the new PHP and PHPUnit versions.
+
 ### Version 1.2.1
 
 **Fixed the `Request` Library form data handling**

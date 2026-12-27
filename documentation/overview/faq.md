@@ -160,7 +160,7 @@ All are pre-configured in `docker-deployment/docker-compose.yml`.
 ### Can I deploy without Docker?
 
 While possible, it's not recommended. Duktig is container-first designed. You would need to:
-- Install PHP 7.4+
+- Install PHP 8.3.38+
 - Install database (MySQL 8.0+ or PostgreSQL 13+)
 - Install Redis (for caching features)
 - Configure Nginx manually

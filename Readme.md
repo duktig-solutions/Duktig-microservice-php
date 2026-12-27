@@ -3,7 +3,7 @@
 **A modern, cloud-native PHP microservices framework designed for high-performance API development with enterprise-grade architecture and built-in Docker orchestration.**
 
 
-![PHP Version >= 7.4](https://img.shields.io/badge/PHP%20Version-%3E%3D%207.4-green?style=flat "PHP Version >= 7.4")
+![PHP Version >= 8.3.38](https://img.shields.io/badge/PHP%20Version-%3E%3D%208.3.38-green?style=flat "PHP Version >= 8.3.38")
 ![Databases MySQL, PostgreSQL](https://img.shields.io/badge/Databases-MySQL,%20PostgreSQL-blue?style=flat "Databases MySQL, PostgreSQL")
 ![Pub/Sub, Message/Queue, Cache](https://img.shields.io/badge/Pub/Sub,%20Message/Queue,%20Cache-Redis-red?style=flat "Pub/Sub, Message/Queue, Cache")
 ![Test Coverage](https://img.shields.io/badge/coverage-94%25-brightgreen?style=flat "Test Coverage")

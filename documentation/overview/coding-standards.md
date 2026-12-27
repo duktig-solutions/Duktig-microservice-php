@@ -329,7 +329,7 @@ function prsusrntf()
 
 ## Type Hints
 
-Because this project requires PHP version 7.4 or higher, it is strongly recommended to define methods with type hints for arguments. Example:
+Because this project requires PHP version 8.3.38 or higher, it is strongly recommended to define methods with type hints for arguments. Example:
 
 ```php
 <?php

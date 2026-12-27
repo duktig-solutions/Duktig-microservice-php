@@ -10,7 +10,7 @@ This documentation suite explains how the project is organized and guides you th
 
 Before you start development, ensure you have the following:
 
-- **PHP 7.4+** - The framework is built on PHP 7.4 (see [Requirements](requirements.md) for complete list)
+- **PHP 8.3.38+** - The Docker setup uses PHP 8.5.14 (see [Requirements](requirements.md) for complete list)
 - **Composer** - PHP dependency manager
 - **Docker** - For containerized development environment
 - **MySQL or PostgreSQL** - Database system (included in Docker setup)

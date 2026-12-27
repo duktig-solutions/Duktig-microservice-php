@@ -4,7 +4,7 @@
  *
  * @author David A. <support@duktig.solutions>
  * @license see License.md
- * @version 2.1.5
+ * @version 2.1.6
  */
 namespace System\HTTP;
 
@@ -191,7 +191,7 @@ class Request {
      * @param int|null $index
      * @return mixed
      */
-    public function paths(int $index = NULL): mixed
+    public function paths(?int $index = NULL): mixed
     {
 
         # Return an array of paths
@@ -326,9 +326,11 @@ class Request {
 			return $this->headers[$header];
 		}
 
-	    # In case if header items come with lower case.
-	    if(isset($this->headers[strtolower($header)])) {
-		    return $this->headers[strtolower($header)];
+	    # Header names can arrive in different casing (e.g. "X-Real-Ip" vs "X-Real-IP").
+	    foreach ($this->headers as $name => $value) {
+		    if (strcasecmp($name, $header) === 0) {
+			    return $value;
+		    }
 	    }
 
         return $default;
@@ -352,7 +354,7 @@ class Request {
      * @param string|null $name
      * @return mixed
      */
-    public function files(string $name = NULL): mixed {
+    public function files(?string $name = NULL): mixed {
 
         if(is_null($name)) {
             return $this->_files;

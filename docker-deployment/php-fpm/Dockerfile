@@ -1,4 +1,4 @@
-FROM php:7.4-fpm
+FROM php:8.5.14-fpm
 
 RUN apt-get update && apt-get install -y libpq-dev
 RUN docker-php-ext-install pdo pdo_pgsql pgsql

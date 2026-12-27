@@ -43,18 +43,17 @@ The project is containerization-first and uses Docker for all deployment scenari
 
 ### PHP
 
-**Version**: PHP 7.4+ (tested on PHP 7.4-fpm)
+**Version**: PHP 8.3.38+ (the Docker images use PHP 8.5.14)
 
-Core framework is developed and tested with PHP 7.4. While compatibility with PHP 8.0+ exists, primary testing and support is for PHP 7.4.
+PHP 8.3.38 is the minimum, and `composer.json` enforces it. On newer branches, use at least the security release of December 17, 2026: 8.4.29, 8.5.14 or 8.6.1. PHP 7.x is not supported.
 
 **Required PHP Extensions**:
 - PDO (PHP Data Objects)
-- PDO MySQL (pdo_mysql)
 - PDO PostgreSQL (pdo_pgsql)
 - MySQLi
 - Redis (pecl)
 
-All extensions are pre-installed in the official Docker image (`php:7.4-fpm`).
+All extensions are pre-installed in the Docker images (`php:8.5.14-fpm` and `php:8.5.14-cli`).
 
 ### Composer
 
@@ -164,7 +163,7 @@ The framework supports:
 
 | Component | Minimum | Recommended | Maximum |
 |-----------|---------|-------------|---------|
-| PHP | 7.4 | 7.4 LTS | 7.4 |
+| PHP | 8.3.38 | 8.5.14 | 8.6.x |
 | Docker | 20.10 | Latest | Latest |
 | Docker Compose | 1.29 | 2.0+ | Latest |
 | MySQL | 5.7 | 8.0 | Latest |

@@ -4,12 +4,13 @@
  *
  * @author David A. <support@duktig.solutions>
  * @license see License.md
- * @version 1.4.2
+ * @version 1.4.3
  */
 namespace Lib;
 
 use Exception;
 use Random\RandomException;
+use Random\Randomizer;
 
 /**
  * Class DataGenerator
@@ -69,7 +70,12 @@ class DataGenerator {
      * @return float
      */
     public static function createFloatNumber(float $min = 1.00, float $max = 10.00) : float {
-        return ($min + lcg_value()*(abs($max - $min)));
+        # getFloat() requires min < max
+        if($min == $max) {
+            return $min;
+        }
+
+        return (new Randomizer())->getFloat($min, $min + abs($max - $min));
     }
 
     /**
@@ -450,8 +456,10 @@ class DataGenerator {
         // Miles
         $radius_earth = 3959;
 
+        $randomizer = new Randomizer();
+
         // Pick random distance within $distance;
-        $distance = lcg_value() * $radius;
+        $distance = $randomizer->getFloat(0.0, 1.0) * $radius;
 
         // Convert degrees to radians.
         $centre_rads = array_map('deg2rad', $centre);
@@ -459,7 +467,7 @@ class DataGenerator {
         // First suppose our point is the northern pole.
         // Find a random point $distance miles away
         $lat_rads = (pi() / 2) - $distance / $radius_earth;
-        $lng_rads = lcg_value() * 2 * pi();
+        $lng_rads = $randomizer->getFloat(0.0, 1.0) * 2 * pi();
 
         // ($lat_rads, $lng_rads) is a point on the circle which is
         // $distance miles from the northern pole. Convert to Cartesian

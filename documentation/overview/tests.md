@@ -41,7 +41,7 @@ Lib\Valid
 
 ## Test Framework
 
-**Framework**: PHPUnit 9.x+
+**Framework**: PHPUnit 12.4+
 
 - Industry-standard PHP testing framework
 - Supports data providers, assertions, fixtures
